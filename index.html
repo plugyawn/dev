@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conscious Spaces - Your Wellness Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Ovo&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero" class="section active">
+        <nav class="navbar">
+            <div class="nav-logo">conscious</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="nav-cta">Get Started</button>
+        </nav>
+        
+        <div class="hero-content">
+            <!-- Initial hero content -->
+            <div id="heroText" class="hero-text-content">
+                <h1 class="hero-title">
+                    <span class="title-line"><span>Wellness</span></span>
+                    <span class="title-line italic"><span>without</span></span>
+                    <span class="title-line"><span>boundaries</span></span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    We create conscious spaces for your mind, body, and soul to flourish through personalized wellness journeys.
+                </p>
+                
+                <button class="cta-button" id="beginJourney">
+                    Begin Your Journey
+                    <svg class="button-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+        </div>
+        
+        <div class="hero-image">
+            <div class="image-frame">
+                <img src="lotus.png" alt="Wellness Journey" class="hero-lotus">
+            </div>
+        </div>
+    </section>
+
+    <!-- Onboarding Section -->
+    <section id="onboarding" class="section">
+        <div class="onboarding-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <!-- Step 1: Name -->
+            <div class="onboarding-step active" data-step="1">
+                <div class="step-content">
+                    <h2 class="step-title">Let's get to know you</h2>
+                    <p class="step-subtitle">Your wellness journey starts with understanding you</p>
+                    
+                    <div class="form-group">
+                        <input type="text" id="userName" class="form-input" placeholder=" " required>
+                        <label for="userName" class="form-label">Your name</label>
+                    </div>
+                    
+                    <button class="continue-button" onclick="nextStep(2)">
+                        Continue
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Birthday -->
+            <div class="onboarding-step" data-step="2">
+                <div class="step-content">
+                    <h2 class="step-title">When were you born?</h2>
+                    <p class="step-subtitle">We'll use this to personalize your wellness insights</p>
+                    
+                    <div class="date-picker elegant">
+                        <div class="date-display">
+                            <p class="date-label">Your birth date</p>
+                            <div class="date-preview" id="datePreview">
+                                <span class="preview-date">January 1, 1990</span>
+                            </div>
+                        </div>
+                        <div class="date-inputs">
+                            <div class="date-input-group">
+                                <label for="birthMonth" class="input-label">Month</label>
+                                <select id="birthMonth" class="date-select">
+                                    <option value="1">January</option>
+                                    <option value="2">February</option>
+                                    <option value="3">March</option>
+                                    <option value="4">April</option>
+                                    <option value="5">May</option>
+                                    <option value="6">June</option>
+                                    <option value="7">July</option>
+                                    <option value="8">August</option>
+                                    <option value="9">September</option>
+                                    <option value="10">October</option>
+                                    <option value="11">November</option>
+                                    <option value="12">December</option>
+                                </select>
+                            </div>
+                            <div class="date-input-group">
+                                <label for="birthDay" class="input-label">Day</label>
+                                <select id="birthDay" class="date-select">
+                                    <!-- Days will be populated by JavaScript -->
+                                </select>
+                            </div>
+                            <div class="date-input-group">
+                                <label for="birthYear" class="input-label">Year</label>
+                                <input type="number" id="birthYear" class="date-input" min="1900" max="2024" value="1990" placeholder="1990">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="continue-button" onclick="nextStep(3)">
+                        Continue
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Time -->
+            <div class="onboarding-step" data-step="3">
+                <div class="step-content">
+                    <h2 class="step-title">What time were you born?</h2>
+                    <p class="step-subtitle">This helps us align with your natural rhythms</p>
+                    
+                    <div class="time-picker clock-style">
+                        <div class="clock-container">
+                            <div class="clock-face">
+                                <div class="clock-center"></div>
+                                <div class="hour-hand" id="hourHand"></div>
+                                <div class="minute-hand" id="minuteHand"></div>
+                                <!-- Hour markers -->
+                                <div class="hour-marker" data-hour="12" style="--angle: 0deg">12</div>
+                                <div class="hour-marker" data-hour="1" style="--angle: 30deg">1</div>
+                                <div class="hour-marker" data-hour="2" style="--angle: 60deg">2</div>
+                                <div class="hour-marker" data-hour="3" style="--angle: 90deg">3</div>
+                                <div class="hour-marker" data-hour="4" style="--angle: 120deg">4</div>
+                                <div class="hour-marker" data-hour="5" style="--angle: 150deg">5</div>
+                                <div class="hour-marker" data-hour="6" style="--angle: 180deg">6</div>
+                                <div class="hour-marker" data-hour="7" style="--angle: 210deg">7</div>
+                                <div class="hour-marker" data-hour="8" style="--angle: 240deg">8</div>
+                                <div class="hour-marker" data-hour="9" style="--angle: 270deg">9</div>
+                                <div class="hour-marker" data-hour="10" style="--angle: 300deg">10</div>
+                                <div class="hour-marker" data-hour="11" style="--angle: 330deg">11</div>
+                            </div>
+                            <div class="time-display">
+                                <span id="timeDisplay">12:00</span>
+                                <div class="period-toggle">
+                                    <button class="period-button active" data-period="AM">AM</button>
+                                    <button class="period-button" data-period="PM">PM</button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="birthHour" value="12">
+                        <input type="hidden" id="birthMinute" value="0">
+                    </div>
+                    
+                    <button class="continue-button" onclick="nextStep(4)">
+                        Continue
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 4: Location -->
+            <div class="onboarding-step" data-step="4">
+                <div class="step-content">
+                    <h2 class="step-title">Where were you born?</h2>
+                    <p class="step-subtitle">Location influences your wellness blueprint</p>
+                    
+                    <div class="form-group">
+                        <input type="text" id="birthLocation" class="form-input" placeholder=" " required>
+                        <label for="birthLocation" class="form-label">City, Country</label>
+                    </div>
+                    
+                    <button class="continue-button" onclick="completeOnboarding()">
+                        Complete Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section id="welcome" class="section">
+        <div class="welcome-container">
+            <div class="lotus-reveal">
+                <img src="lotus.png" alt="Your Wellness Lotus" class="welcome-lotus">
+                <div class="energy-pulse"></div>
+            </div>
+            <h2 class="welcome-message">Creating your wellness blueprint...</h2>
+        </div>
+    </section>
+
+    <!-- Astrology Report Section -->
+    <section id="astrology-report" class="section">
+        <div class="three-canvas-container" id="threeContainer"></div>
+        <div class="astrology-container">
+            <div class="astrology-content">
+                <div class="astrology-intro">
+                    <h2 class="astrology-title typewriter-text" id="astrologyTitle"></h2>
+                    <div class="astrology-subtitle" id="astrologySubtitle"></div>
+                </div>
+                <div class="astrology-report" id="astrologyReport">
+                    <div class="report-loading" id="reportLoading">
+                        <div class="loading-spinner"></div>
+                        <p class="loading-text" id="loadingText">Analyzing your cosmic blueprint...</p>
+                    </div>
+                </div>
+                <button class="continue-to-chat" id="continueToChat" style="display: none;">
+                    Begin Your Journey with Guruji →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section id="chat" class="section">
+        <div class="guruji-cursor" id="gurujiCursor"></div>
+        <div class="chat-wrapper">
+            <div class="chat-intro">
+                <h2 class="chat-title">Your wellness guide</h2>
+                <p class="chat-subtitle">I'm Guruji, here to guide you on your journey to consciousness and well-being</p>
+            </div>
+            
+            <div class="chat-flow" id="chatFlow">
+                <!-- Messages will be added here -->
+            </div>
+            
+            <div class="chat-input-wrapper">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ask me anything about your wellness journey..." disabled>
+                <button id="sendButton" class="send-button" disabled>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 10h10m-5-5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <button id="exploreServices" class="explore-services-btn">
+                Or explore our wellness services →
+            </button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="services-container">
+            <div class="services-header">
+                <h2 class="services-title">Your wellness ecosystem</h2>
+                <p class="services-subtitle">Curated experiences for holistic well-being</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" data-service="blueprint">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 12v12l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Cosmic Blueprint</h3>
+                    <p>Personalized wellness insights based on your unique profile</p>
+                    <a href="#" class="service-link">Learn more →</a>
+                </div>
+                
+                <div class="service-card" data-service="retreats">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 8L8 24h8v16h16V24h8L24 8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Wellness Retreats</h3>
+                    <p>Transformative experiences in serene locations worldwide</p>
+                    <a href="#" class="service-link">Learn more →</a>
+                </div>
+                
+                <div class="service-card" data-service="spaces">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="8" y="16" width="32" height="24" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 16V12a8 8 0 1116 0v4" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Conscious Spaces</h3>
+                    <p>Living environments designed for optimal well-being</p>
+                    <a href="#" class="service-link">Learn more →</a>
+                </div>
+                
+                <div class="service-card" data-service="meditation">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Guided Meditation</h3>
+                    <p>Daily practices aligned with your energy patterns</p>
+                    <a href="#" class="service-link">Learn more →</a>
+                </div>
+                
+                <div class="service-card" data-service="nutrition">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 8c0 8-8 16-8 24a8 8 0 1016 0c0-8-8-16-8-24z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Holistic Nutrition</h3>
+                    <p>Nourishment plans tailored to your constitution</p>
+                    <a href="#" class="service-link">Learn more →</a>
+                </div>
+                
+                <div class="service-card" data-service="community">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="16" cy="20" r="8" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="32" cy="20" r="8" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="24" cy="32" r="8" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Community</h3>
+                    <p>Connect with like-minded wellness seekers</p>
+                    <a href="#" class="service-link">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
