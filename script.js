@@ -1,6 +1,5 @@
-// Gemini API configuration
-const GEMINI_API_KEY = 'AIzaSyChvaKHd56HF1_MkO73QYkIxDd15H7zFsM';
-const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+// Gemini API configuration (proxied via Vercel serverless function)
+const GEMINI_PROXY_URL = '/api/gemini';
 
 // Store user data
 let userData = {};
@@ -40,36 +39,20 @@ const serviceTags = {
     }
 };
 
-// Call Gemini API
-async function callGeminiAPI(prompt) {
+// Call Gemini API via backend proxy
+async function callGeminiAPI(prompt, generationConfig = { temperature: 0.9, maxOutputTokens: 2048 }) {
     try {
-        const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+        const response = await fetch(GEMINI_PROXY_URL, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                contents: [{
-                    parts: [{
-                        text: prompt
-                    }]
-                }],
-                generationConfig: {
-                    temperature: 0.9,
-                    maxOutputTokens: 2048,
-                }
-            })
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt, generationConfig })
         });
-        
         const data = await response.json();
-        
-        if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
-            return data.candidates[0].content.parts[0].text.trim();
-        } else {
-            throw new Error('Invalid response format');
-        }
+        if (!response.ok) throw new Error(data?.error || 'Proxy error');
+        if (typeof data.text === 'string') return data.text.trim();
+        throw new Error('Invalid proxy response');
     } catch (error) {
-        console.error('Gemini API error:', error);
+        console.error('Gemini Proxy error:', error);
         throw error;
     }
 }
@@ -604,44 +587,21 @@ async function getGeminiResponse(message) {
     Remember: You see their highest potential and guide them toward awakening.`;
     
     try {
-        const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                contents: [{
-                    parts: [{
-                        text: `${context}\n\nSeeker: ${message}\nGuruji:`
-                    }]
-                }],
-                generationConfig: {
-                    temperature: 0.7,
-                    maxOutputTokens: 150,
-                }
-            })
-        });
-        
-        const data = await response.json();
-        
-        if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
-            return data.candidates[0].content.parts[0].text.trim();
-        } else {
-            throw new Error('Invalid response format');
-        }
+        const reply = await callGeminiAPI(`${context}\n\nSeeker: ${message}\nGuruji:`, { temperature: 0.7, maxOutputTokens: 150 });
+        return reply;
     } catch (error) {
         console.error('Gemini API error:', error);
         // Fallback responses with tags
         const lowerMessage = message.toLowerCase();
         
         if (lowerMessage.includes('meditation') || lowerMessage.includes('stress')) {
-            return `I recommend starting with our #guided-meditation practices tailored to your energy. For deeper transformation, explore our #wellness-retreats where you can fully immerse in healing.`;
+            return `I recommend starting with our #meditation practices tailored to your energy. For deeper transformation, explore our #wellness-retreats where you can fully immerse in healing.`;
         } else if (lowerMessage.includes('food') || lowerMessage.includes('diet') || lowerMessage.includes('nutrition')) {
-            return `Our #holistic-nutrition plans are designed for your unique constitution. Combine this with #guided-meditation before meals for mindful eating practices.`;
+            return `Our #holistic-nutrition plans are designed for your unique constitution. Combine this with #meditation before meals for mindful eating practices.`;
         } else if (lowerMessage.includes('home') || lowerMessage.includes('space') || lowerMessage.includes('living')) {
             return `Transform your environment with #conscious-spaces design principles. Your #cosmic-blueprint reveals the ideal directions and elements for your home.`;
         } else {
-            return `Based on your profile, I suggest exploring your #cosmic-blueprint for personalized insights. Join our #soul-tribe community to connect with others on similar journeys.`;
+            return `Based on your profile, I suggest exploring your #cosmic-blueprint for personalized insights. Join our #community to connect with others on similar journeys.`;
         }
     }
 }
@@ -707,6 +667,14 @@ function initializeDatePicker() {
         }
     }
     
+    // Ensure current year is the max
+    try {
+        const currentYear = new Date().getFullYear();
+        if (yearInput && (!yearInput.max || parseInt(yearInput.max) !== currentYear)) {
+            yearInput.setAttribute('max', String(currentYear));
+        }
+    } catch (e) { /* no-op */ }
+
     // Initialize days
     populateDays();
     

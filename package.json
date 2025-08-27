@@ -1,0 +1,14 @@
+{
+  "name": "conscious-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conscious Spaces SPA with Vercel function proxy for Gemini",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "undici": "^6.18.2"
+  }
+}
